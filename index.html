@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【高校数学A・Ⅱ】受験に勝つ！パスカルの三角形の基本と重要テクニック</title>
+    <style>
+       body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px 40px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .tag {
+            background-color: #e74c3c;
+            color: white;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 26px;
+            border-bottom: 3px solid #2ecc71;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 20px;
+            background: #eef7f2;
+            padding: 12px 15px;
+            border-left: 6px solid #2ecc71;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #27ae60;
+            font-size: 18px;
+            margin-top: 30px;
+            border-bottom: 1px dashed #2ecc71;
+            padding-bottom: 5px;
+        }
+        p {
+            margin: 15px 0;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        strong {
+            color: #e74c3c;
+        }
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            background: #f1f2f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+        }
+        
+        /* ーーー ここが新しくすっきりさせた三角形のCSS ーーー */
+        /* 三角形全体のエリア */
+        .pascal-visual {
+            background: #2c3e50;
+            padding: 35px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #ecf0f1;
+            text-align: center;
+            line-height: 2.8; /* 行の間隔を少し広げてゆったりさせる */
+            word-spacing: 2.5rem;
+        }
+        /* 「n = 0」などのラベルを左側に固定する設定 */
+        .row-label {
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            font-family: monospace;
+            position: absolute;
+            left: 30px; /* ボックスの左端に固定 */
+        }
+
+        /* 問題・解説ボックス */
+        .problem-box {
+            background-color: #f0f3f6;
+            border: 2px solid #34495e;
+            padding: 20px;
+            margin: 30px 0 15px 0;
+            border-radius: 6px;
+        }
+        .problem-title {
+            font-weight: bold;
+            color: #34495e;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+        .answer-box {
+            background-color: #fffaf0;
+            border: 1px solid #f39c12;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+        .answer-title {
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tag">共通テスト・記述対策</div>
+    <h1>【高校数学】受験に勝つ！パスカルの三角形の基本と重要テクニック</h1>
+    
+    <p>高校数学の「数学A（確率）」や「数学Ⅱ（式と証明）」で必ず登場する<strong>「パスカルの三角形」</strong>。単なる数字の並びだと思っていませんか？</p>
+    <p>実はこれ、入試問題で頻出の<strong>「二項定理」や「組み合わせ（C）の計算」を一瞬で解くための最強の武器</strong>になります。今回は、受験に必要な基礎知識と、絶対に落とせない重要ポイントを解説します！</p>
+
+    <h2>1. パスカルの三角形の基本ルール</h2>
+    <p>作り方は非常にシンプルです。<strong>「上の段の隣り合う2つの数を足して、その下に書いていく」</strong>、これだけです。</p>
+    <ul>
+        <li>最上段に「1」を置く。</li>
+        <li>各段の両端はすべて「1」にする。</li>
+        <li>内側の数は、左上と右上の数を足した数字になる。</li>
+    </ul>
+
+    <div class="pascal-visual" style="position: relative;">
+        <span class="row-label">n = 0</span> 1 <br>
+        <span class="row-label">n = 1</span> 1   1 <br>
+        <span class="row-label">n = 2</span> 1   2   1 <br>
+        <span class="row-label">n = 3</span> 1   3   3   1 <br>
+        <span class="row-label">n = 4</span> 1   4   6   4   1 <br>
+        <span class="row-label">n = 5</span> 1   5   10   10   5   1 <br>
+    </div>
+
+    <h2>2. 受験で使う2つの強力なメリット</h2>
+    
+    <h3>① 展開公式（二項定理）の係数が一瞬でわかる</h3>
+    <p>数Ⅱで習う (a + b) の何乗かという展開公式。3乗や4乗、5乗になると計算が面倒ですよね。しかし、この展開したときの各項の数字（係数）は、<strong>パスカルの三角形の数字と完全に一致</strong>します。</p>
+    <ul>
+        <li><span class="math">(a + b)<sup>1</sup> = 1a + 1b</span> （三角形の n = 1 の段）</li>
+        <li><span class="math">(a + b)<sup>2</sup> = 1a<sup>2</sup> + 2ab + 1b<sup>2</sup></span> （三角形の n = 2 の段）</li>
+        <li><span class="math">(a + b)<sup>3</sup> = 1a<sup>3</sup> + 3a<sup>2</sup>b + 3ab<sup>2</sup> + 1b<sup>3</sup></span> （三角形の n = 3 の段）</li>
+        <li><span class="math">(a + b)<sup>4</sup> = 1a<sup>4</sup> + 4a<sup>3</sup>b + 6a<sup>2</sup>b^2 + 4ab<sup>3</sup> + 1b<sup>4</sup></span> （三角形の n = 4 の段）</li>
+    </ul>
+    <p>これさえ知っていれば、複雑な計算をすることなく、展開式の係数をミスなく書き出すことができます。</p>
+
+    <h3>② 組み合わせの公式が視覚的に理解できる</h3>
+    <p>教科書に載っている、組み合わせ（C）の複雑な公式。丸暗記しようとして挫折する受験生が多いですが、これはまさにパスカルの三角形のルール<strong>「上の2つを足すと下になる」</strong>を数式にしただけのものです。</p>
+    <p>例えば、<strong><sub>4</sub>C<sub>2</sub> ＝ 6</strong> は、上の段の <strong><sub>3</sub>C<sub>1</sub>（3）</strong> と <strong><sub>3</sub>C<sub>2</sub>（3）</strong> を足したものになっています。記述試験の証明問題や、共通テストの穴埋目で狙われやすいポイントです。</p>
+
+    <h2>3. 【実践】入試レベルに挑戦！練習問題</h2>
+    <p>実際の試験でどのように問われるか、問題を解いて確かめてみましょう。</p>
+
+    <div class="problem-box">
+        <div class="problem-title">【問題】</div>
+        <p><span class="math">(2x + y)<sup>4</sup></span> を展開したとき、<span class="math">x<sup>2</sup>y<sup>2</sup></span> の項の係数を求めよ。</p>
+    </div>
+
+    <div class="answer-box">
+        <div class="answer-title">【ヒントと解説】</div>
+        <p><strong>ステップ 1：パスカルの三角形から係数を持ってくる</strong><br>
+        4乗の展開なので、パスカルの三角形の「n = 4」の段（<strong>1, 4, 6, 4, 1</strong>）を使います。<br>
+        <span class="math">x<sup>2</sup>y<sup>2</sup></span> の項に対応する係数は <strong>「6」</strong> になります。</p>
+
+        <p><strong>ステップ 2：代入して計算する</strong><br>
+        公式の a の部分が (2x)、b の部分が y になっていることに注目します。<br>
+        該当する項は、<strong>6 × (2x)<sup>2</sup> × y<sup>2</sup></strong> となります。</p>
+
+        <p>これを計算すると：<br>
+        <strong>6 × 4x<sup>2</sup> × y<sup>2</sup> ＝ 24x<sup>2</sup>y<sup>2</sup></strong></p>
+
+        <p><strong>【解答】</strong><br>
+        求める係数は <strong>24</strong></p>
+    </div>
+
+    <h2>まとめ：パスカルの三角形は「時短」の神ツール</h2>
+    <ol>
+        <li><span class="math">(a + b)</span> の展開の係数は、三角形をササッと余白に書けば一瞬でわかる。</li>
+        <li>複雑な C の変形公式に迷ったら、三角形の足し算の形を思い出す。</li>
+    </ol>
+    <p>試験時間の短い共通テストなどでは、これを使いこなせるかどうかがスピードの差になります。しっかりマスターして武器にしましょう！</p>
+
+</div>
+</body>
+</html>
